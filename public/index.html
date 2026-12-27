@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Пара: кроссовки Nike с доставкой по Узбекистану</title>
+<meta name="description" content="Кроссовки Nike с примеркой при получении. Подберите пару с AI-консультантом или купите в Telegram.">
+<meta property="og:title" content="Пара: кроссовки Nike">
+<meta property="og:image" content="/img/cards/air-max-1.jpg">
+<meta name="theme-color" content="#ee5a2b">
+<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/style.css">
+<script src="/vendor/gsap.js" defer></script>
+<script src="/vendor/ScrollTrigger.js" defer></script>
+<script src="/vendor/Flip.js" defer></script>
+<script src="/js/main.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#collection">К коллекции</a>
+
+<header class="nav">
+  <a class="logo" href="#stage" aria-label="Пара, наверх">Пара</a>
+  <nav class="nav-pill" aria-label="Разделы">
+    <a href="#collection">Коллекция</a>
+    <button type="button" data-open-gate>Подбор</button>
+    <a href="#telegram">Доставка</a>
+    <a href="#sell">Продать пару</a>
+  </nav>
+  <button class="cart-btn" type="button" data-open-cart>Корзина <span class="cart-n" data-cart-count hidden>0</span></button>
+</header>
+
+<main>
+  <h1 class="sr">Пара, магазин кроссовок Nike</h1>
+
+  <section class="stage" id="stage" aria-label="Витрина">
+    <div class="stage-view">
+      <div class="scenes" aria-hidden="true"></div>
+      <div class="shoes" aria-hidden="true"></div>
+      <div class="copies"></div>
+      <button class="next" type="button"><span>Дальше</span><b></b></button>
+    </div>
+  </section>
+
+  <section class="turn" id="turn" aria-labelledby="turn-h">
+    <div class="turn-view">
+      <h2 id="turn-h" class="display">Air Max&nbsp;1 со&nbsp;всех сторон</h2>
+      <div class="turn-shoe" aria-hidden="true">
+        <img src="/img/air-max-1.webp" alt="" width="1283" height="653">
+        <img src="/img/air-max-1-turn.webp" alt="" width="900" height="875">
+        <img src="/img/air-max-1-up.webp" alt="" width="845" height="1060">
+      </div>
+      <ul class="turn-facts">
+        <li><h3>Окно в пятке</h3><p>Капсула Air открыта сбоку. Она пружинит под пяткой, там, где удар сильнее всего.</p></li>
+        <li><h3>Перфорация</h3><p>Мыс и борта в мелких отверстиях, чтобы стопа не перегревалась в тёплый день.</p></li>
+        <li><h3>Коралловый кант</h3><p>Проходит по всему периметру и прикрывает самое пачкающееся место.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="collection" id="collection" aria-labelledby="col-h">
+    <div class="wrap">
+      <div class="col-head">
+        <h2 id="col-h" class="display">Вся коллекция</h2>
+        <div class="filters" role="group" aria-label="Назначение"></div>
+      </div>
+      <div class="grid"></div>
+    </div>
+  </section>
+
+  <section class="telegram" id="telegram" aria-labelledby="tg-h">
+    <div class="wrap tg-wrap">
+      <div>
+        <h2 id="tg-h" class="display">От выбора до&nbsp;двери, прямо в&nbsp;Telegram</h2>
+        <ol class="steps">
+          <li><h3>Выберите пару</h3><p>Листайте каталог в боте или напишите, что ищете.</p></li>
+          <li><h3>Оставьте адрес</h3><p>Бот спросит имя, телефон и куда привезти.</p></li>
+          <li><h3>Следите за заказом</h3><p>О каждом новом статусе придёт сообщение.</p></li>
+          <li><h3>Примерьте и оплатите</h3><p>По Ташкенту привезём за 1–2 дня, по Узбекистану за 3–5. Доставка бесплатная.</p></li>
+        </ol>
+        <a class="btn" data-bot-link hidden target="_blank" rel="noopener">Открыть бота</a>
+        <p class="bot-off" data-bot-off hidden>Бот скоро заработает. Пока заказывайте на сайте.</p>
+      </div>
+      <div class="phone" aria-hidden="true">
+        <div class="phone-top"><b>Пара</b><span>бот</span></div>
+        <div class="phone-chat">
+          <p class="m me">нужны для баскетбола, 43</p>
+          <div class="m card"><img src="/img/cards/kyrie-7.jpg" alt="" loading="lazy" width="1200" height="1200"><b>Nike Kyrie 7</b><span data-phone-price></span></div>
+          <p class="m me">беру</p>
+          <p class="m">Заказ принят. Сообщу здесь, когда статус изменится.</p>
+          <p class="m">Статус заказа: в пути</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sell" id="sell" aria-labelledby="sell-h">
+    <div class="wrap sell-wrap">
+      <form class="sell-form" novalidate>
+        <h2 id="sell-h" class="display">Зарегистрируйте свою пару</h2>
+        <p class="lead">Заполните форму, мы проверим товар, и он появится в коллекции.</p>
+        <label class="f"><span>Модель</span><input name="name" maxlength="80" placeholder="Nike Dunk Low" autocomplete="off" required></label>
+        <div class="f2">
+          <label class="f"><span>Назначение</span><select name="category"></select></label>
+          <label class="f"><span>Цена, сум</span><input name="price" inputmode="numeric" placeholder="1 200 000" autocomplete="off" required></label>
+        </div>
+        <fieldset class="f"><legend>Размеры EU в наличии</legend><div class="size-row" data-sell-sizes></div></fieldset>
+        <label class="f"><span>Описание, если нужно</span><textarea name="description" rows="3" maxlength="600" placeholder="Состояние, цвет, коробка"></textarea></label>
+        <label class="f"><span>Телефон или ник в Telegram</span><input name="contact" maxlength="100" placeholder="@username" required></label>
+        <label class="f file"><span>Фото сбоку</span><input type="file" name="photo" accept="image/jpeg,image/png,image/webp" required><em>Выбрать фото</em></label>
+        <p class="err" role="alert"></p>
+        <button class="btn" type="submit">Зарегистрировать товар</button>
+      </form>
+      <div class="preview" aria-hidden="true">
+        <div class="preview-photo"><img alt="" hidden><span>Здесь будет ваше фото</span></div>
+        <div class="preview-row"><b data-pv-name>Ваша модель</b><span data-pv-price></span></div>
+        <p data-pv-sizes></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="foot-logo display">Пара</p>
+    <div class="foot-cols">
+      <p>Независимый магазин. Nike, Air Max, Air Jordan и другие названия принадлежат их владельцам. Мы не связаны с Nike,&nbsp;Inc.</p>
+      <p data-credits>Фотографии с Unsplash: </p>
+    </div>
+  </div>
+</footer>
+
+<button class="ask" type="button" data-open-chat><span class="ask-dot"></span><span class="ask-t">Спросить Макса</span></button>
+
+<section class="chat" aria-label="Чат с консультантом" hidden>
+  <header><div><b>Макс</b><span data-chat-mode></span></div><button type="button" class="x" data-close-chat aria-label="Закрыть чат"></button></header>
+  <div class="chat-log" role="log" aria-live="polite"></div>
+  <div class="chat-hints"></div>
+  <form class="chat-form"><input name="text" maxlength="1000" placeholder="Для зала, 41 размер" aria-label="Сообщение" autocomplete="off"><button class="btn sm" type="submit">Отправить</button></form>
+</section>
+
+<div class="gate" role="dialog" aria-modal="true" aria-label="Подбор пары" hidden>
+  <button class="gate-skip" type="button">Просто посмотреть</button>
+  <div class="gate-talk">
+    <p class="gate-who">Макс, AI-консультант</p>
+    <h2 class="gate-q display" tabindex="-1"></h2>
+    <div class="gate-opts"></div>
+    <form class="gate-free"><input name="text" maxlength="1000" placeholder="Или напишите своими словами" aria-label="Что вы ищете" autocomplete="off"><button class="btn sm" type="submit">Спросить</button></form>
+  </div>
+  <div class="gate-line" aria-hidden="true"></div>
+</div>
+
+<dialog class="product" aria-label="Товар"></dialog>
+<dialog class="cart" aria-label="Корзина"></dialog>
+<div class="toast" role="status"></div>
+<noscript><p style="padding:6rem 1rem">Для витрины нужен JavaScript.</p></noscript>
+</body>
+</html>
