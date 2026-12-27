@@ -3,15 +3,10 @@ import { randomInt, randomBytes } from 'node:crypto';
 import { mkdirSync } from 'node:fs';
 import path from 'node:path';
 import { SEED } from './catalog.js';
+import { ORDER_STATUS, money, sizesOf } from './format.js';
 
-export const ORDER_STATUS = {
-  new: 'Принят',
-  paid: 'Оплачен',
-  packed: 'Собран',
-  shipped: 'В пути',
-  done: 'Доставлен',
-  cancelled: 'Отменён',
-};
+export { ORDER_STATUS, money, sizesOf };
+
 
 export class ShopError extends Error {
   constructor(code, message) { super(message); this.code = code; }
@@ -148,6 +143,3 @@ export function openShop(file = ':memory:') {
   };
   return shop;
 }
-
-export const money = (n) => `${String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0')}\u00a0сум`;
-export const sizesOf = (p) => Object.entries(p.stock).filter(([, q]) => q > 0).map(([s]) => Number(s)).sort((a, b) => a - b);

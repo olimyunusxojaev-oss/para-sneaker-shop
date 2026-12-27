@@ -1,4 +1,5 @@
-import { $, $$, el, money, post, reduced, sizePicker, sizesOf, store, tint, toast } from './util.js';
+import { $, $$, el, money, reduced, sizePicker, sizesOf, store, tint, toast } from './util.js';
+import { live, order, register } from './api.js';
 
 const KEY = 'para:cart';
 export function createShop({ products, categories, bot }) {
@@ -59,10 +60,10 @@ export function createShop({ products, categories, bot }) {
         el('div', {}, el('b', {}, p.short), `Размер ${l.size}${l.qty > 1 ? `, ${l.qty} шт.` : ''}`, el('br'), money(p.price * l.qty)),
         el('button', { type: 'button', class: 'x', style: { position: 'relative', inset: 'auto' }, 'aria-label': `Убрать ${p.name}`, onclick: () => { cart = cart.filter((x) => x !== l); save(); drawCart(); } })); }),
       el('div', { class: 'sum' }, 'Итого, доставка бесплатно', el('b', {}, money(total))),
-      el('form', { novalidate: true, onsubmit: async (e) => {
+      !live ? viaBot() : el('form', { novalidate: true, onsubmit: async (e) => {
         e.preventDefault(); err.textContent = ''; btn.disabled = true; btn.textContent = 'Оформляем';
         try {
-          const o = await post('/api/orders', { items: cart, ...saved });
+          const o = await order({ items: cart, ...saved });
           for (const l of cart) { const p = by(l.slug); p.stock[l.size] -= l.qty; }
           cart = []; save(); drawDone(o);
         } catch (x) {
@@ -74,6 +75,13 @@ export function createShop({ products, categories, bot }) {
       field('Телефон', 'phone', { type: 'tel', autocomplete: 'tel', placeholder: '+998 90 123 45 67' }),
       field('Адрес доставки', 'address', { autocomplete: 'street-address', placeholder: 'Город, улица, дом', maxLength: 300 }),
       err, btn, el('p', { class: 'note' }, 'Оплата при получении, после примерки.')));
+  }
+  /** Без сервера заказ принимает бот: по ссылке он сразу открывает нужную пару. */
+  function viaBot() {
+    const pairs = [...new Map(cart.map((l) => [l.slug, by(l.slug)])).values()];
+    return el('div', { class: 'via-bot' }, el('p', {}, 'Заказ оформляется в Telegram: бот спросит размер, адрес и сообщит о доставке.'),
+      ...pairs.map((p) => el('a', { class: 'btn', href: `https://t.me/${bot}?start=p_${p.slug}`, target: '_blank', rel: 'noopener' }, pairs.length > 1 ? `Заказать ${p.short}` : 'Оформить в Telegram')),
+      el('p', { class: 'note' }, 'Оплата при получении, после примерки.'));
   }
   function drawDone(o) {
     dlg.replaceChildren(closeBtn(dlg), el('h2', {}, 'Заказ принят'),
@@ -128,8 +136,16 @@ export function createShop({ products, categories, bot }) {
 }
 
 /* ---- регистрация товара ---- */
-export function createSellForm(categories) {
+export function createSellForm({ categories, products, bot }) {
   const form = $('.sell-form');
+  if (!live) {
+    const p = products.at(-1);
+    form.replaceChildren($('h2', form), el('p', { class: 'lead' }, 'Отправьте боту название, размеры, цену и фото. Мы проверим товар, и он появится в продаже.'),
+      el('a', { class: 'btn', href: `https://t.me/${bot}?start=sell`, target: '_blank', rel: 'noopener' }, 'Зарегистрировать в Telegram'));
+    const img = $('.preview-photo img'); img.src = `img/cards/${p.slug}.jpg`; img.hidden = false; img.nextElementSibling.hidden = true;
+    $('[data-pv-name]').textContent = p.name; $('[data-pv-price]').textContent = money(p.price); $('[data-pv-sizes]').textContent = `Размеры: ${sizesOf(p).join(', ')}`;
+    return;
+  }
   const err = $('.err', form);
   const picked = new Set();
   let photo = '';
@@ -166,7 +182,7 @@ export function createSellForm(categories) {
     e.preventDefault(); err.textContent = '';
     const btn = $('button[type=submit]', form); btn.disabled = true; btn.textContent = 'Отправляем';
     try {
-      await post('/api/register', { name: form.name.value, category: form.category.value, price: digits() || undefined, sizes: [...picked], description: form.description.value, contact: form.contact.value, photo });
+      await register({ name: form.name.value, category: form.category.value, price: digits() || undefined, sizes: [...picked], description: form.description.value, contact: form.contact.value, photo });
       form.reset(); picked.clear(); photo = ''; $$('button', row).forEach((b) => b.setAttribute('aria-pressed', 'false'));
       pv.hidden = true; pv.nextElementSibling.hidden = false; label.textContent = 'Выбрать фото'; preview();
       toast('Товар зарегистрирован, ждёт проверки');

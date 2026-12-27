@@ -1,4 +1,5 @@
 import { $, $$, el, money, reduced, store } from './util.js';
+import { loadShop } from './api.js';
 import { createStage, createTurn } from './stage.js';
 import { createShop, createSellForm } from './shop.js';
 import { createChat } from './chat.js';
@@ -9,13 +10,13 @@ history.scrollRestoration = 'manual';
 
 async function start() {
   const [data] = await Promise.all([
-    fetch('/api/shop').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }),
+    loadShop(),
     document.fonts.load('900 100px "Sofia XC"', 'Air Пара').catch(() => {}),
   ]);
   const shop = createShop(data);
   const stage = createStage(data.products.filter((p) => p.cutout), { onBuy: (p, size, img) => shop.add(p, size, img) });
   createTurn();
-  createSellForm(data.categories);
+  createSellForm(data);
   const chat = createChat({ ai: data.ai, shop, stage });
   const gate = createGate({ ...data, stage, chat, onEnter: () => stage.intro() });
 

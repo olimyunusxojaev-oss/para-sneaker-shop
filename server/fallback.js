@@ -1,5 +1,5 @@
 import { CATEGORIES } from './catalog.js';
-import { ORDER_STATUS, money, sizesOf } from './db.js';
+import { ORDER_STATUS, money, sizesOf } from './format.js';
 import { matchProducts } from './match.js';
 
 // Ответы без AI: когда ключа нет или Gemini недоступен. Работает только по каталогу.
@@ -61,6 +61,7 @@ export function fallbackReply(shop, session, text, { say, act }) {
   const [best] = matchProducts(products, memo);
   if (!best) { say('В каталоге сейчас пусто. Загляните позже.'); return; }
   const p = best.product;
+  memo.slug = p.slug;
   act({ type: 'show_product', slug: p.slug });
   const notes = [];
   if (!best.purposeMatch) notes.push(`именно для «${CATEGORIES[memo.purpose].toLowerCase()}» под ваши условия ничего нет`);

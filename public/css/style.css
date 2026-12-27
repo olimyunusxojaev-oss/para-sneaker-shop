@@ -1,9 +1,9 @@
-@font-face{font-family:"Sofia XC";src:url(/fonts/sofia-sans-extra-condensed-cyrillic-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
-@font-face{font-family:"Sofia XC";src:url(/fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Sofia XC";src:url(/fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+20AC,U+2122}
-@font-face{font-family:"Sofia";src:url(/fonts/sofia-sans-cyrillic-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4}
-@font-face{font-family:"Sofia";src:url(/fonts/sofia-sans-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Sofia";src:url(/fonts/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Sofia XC";src:url(../fonts/sofia-sans-extra-condensed-cyrillic-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}
+@font-face{font-family:"Sofia XC";src:url(../fonts/sofia-sans-extra-condensed-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Sofia XC";src:url(../fonts/sofia-sans-extra-condensed-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+20AC,U+2122}
+@font-face{font-family:"Sofia";src:url(../fonts/sofia-sans-cyrillic-ext-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0460-052F,U+1C80-1C8A,U+20B4}
+@font-face{font-family:"Sofia";src:url(../fonts/sofia-sans-cyrillic-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"Sofia";src:url(../fonts/sofia-sans-latin-wght-normal.woff2) format("woff2");font-weight:1 1000;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+2000-206F,U+20AC,U+2122}
 
 :root{--bg:#ee5a2b;--deep:#c63f14;--ink:#fff6f0;--name:#ff8a5c;--black:#17181b;--pad:clamp(16px,3.4vw,56px);--xc:"Sofia XC","Arial Narrow",sans-serif}
 *{box-sizing:border-box;margin:0}
@@ -228,6 +228,7 @@ dialog::backdrop{background:rgb(10 10 14/.55)}
 .sum b{font:900 42px/1 var(--xc)}
 .cart .f input{background:#f1f1f4}
 .cart .btn{width:100%}
+.via-bot{display:grid;gap:10px}
 .note{font-size:16px;margin-top:12px;color:#4c4e57}
 .code{font:900 54px/1 var(--xc);background:#b2df3a;border-radius:20px;padding:18px 20px;margin:18px 0;text-align:center}
 .toast{position:fixed;z-index:95;left:50%;top:84px;transform:translate(-50%,calc(-100% - 110px));width:max-content;background:var(--black);color:#fff;padding:14px 22px;border-radius:26px;font-weight:700;transition:transform .4s cubic-bezier(.2,1.2,.4,1);max-width:calc(100vw - 32px);pointer-events:none}

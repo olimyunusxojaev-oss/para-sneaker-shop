@@ -10,6 +10,8 @@ import { orderSchema, registerSchema, quizSchema, imageType, firstIssue } from '
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 
+export const VENDOR = { 'gsap.js': 'gsap/dist/gsap.min.js', 'ScrollTrigger.js': 'gsap/dist/ScrollTrigger.min.js', 'Flip.js': 'gsap/dist/Flip.min.js' };
+
 /** Простой лимит запросов в памяти: защищает ключ API и форму от спама. */
 function limiter(max, windowMs) {
   const hits = new Map();
@@ -38,7 +40,7 @@ export function createApp({ shop, agent, notify = {}, botName = () => null, uplo
   // Ошибка уведомления в Telegram не должна ломать заказ, который уже сохранён.
   const tell = (fn, arg) => Promise.resolve().then(() => fn?.(arg)).catch((e) => console.error('[notify]', e.message));
 
-  const vendor = { 'gsap.js': 'gsap/dist/gsap.min.js', 'ScrollTrigger.js': 'gsap/dist/ScrollTrigger.min.js', 'Flip.js': 'gsap/dist/Flip.min.js' };
+  const vendor = VENDOR;
   app.get('/vendor/:file', (req, res) => {
     const f = Object.hasOwn(vendor, req.params.file) && vendor[req.params.file];
     if (!f) return res.sendStatus(404);

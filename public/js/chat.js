@@ -1,4 +1,5 @@
 import { $, el, money, reduced, tint } from './util.js';
+import { chat } from './api.js';
 
 export function createChat({ ai, shop, stage }) {
   const box = $('.chat'), log = $('.chat-log'), form = $('.chat-form'), ask = $('.ask'), hints = $('.chat-hints');
@@ -47,17 +48,7 @@ export function createChat({ ai, shop, stage }) {
     let m = null;
     const say = (t) => { wait.remove(); if (!m) m = bubble(''); m.textContent += t; down(); };
     try {
-      const r = await fetch('/api/chat', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ session, text }) });
-      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).error);
-      const rd = r.body.pipeThrough(new TextDecoderStream()).getReader();
-      let buf = '';
-      for (;;) {
-        const { value, done } = await rd.read();
-        if (done) break;
-        buf += value;
-        const lines = buf.split('\n'); buf = lines.pop();
-        for (const l of lines) { const e = JSON.parse(l); if (e.t) say(e.t); if (e.a) { m = null; act(e.a); } }
-      }
+      for await (const e of chat(session, text)) { if (e.t) say(e.t); if (e.a) { m = null; act(e.a); } }
       if (!log.lastElementChild || log.lastElementChild === wait) say('Не получил ответа. Повторите вопрос, пожалуйста.');
     } catch (e) { say(e instanceof TypeError || !e.message ? 'Нет связи с магазином. Проверьте интернет и повторите.' : e.message); }
     finally { wait.remove(); busy = false; }

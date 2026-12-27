@@ -10,7 +10,8 @@
   "scripts": {
     "start": "node --env-file-if-exists=.env server/index.js",
     "dev": "node --watch --env-file-if-exists=.env server/index.js",
-    "test": "node --test \"test/*.test.js\""
+    "test": "node --test \"test/*.test.js\"",
+    "pages": "node scripts/pages.js --publish"
   },
   "dependencies": {
     "@google/genai": "^3.12.0",

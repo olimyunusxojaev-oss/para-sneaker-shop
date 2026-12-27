@@ -1,4 +1,4 @@
-import { sizesOf } from './db.js';
+import { sizesOf } from './format.js';
 
 /** Подбор пары по ответам на входе. Возвращает товары от лучшего к худшему. */
 export function matchProducts(products, { purpose, size, budget } = {}) {

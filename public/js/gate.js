@@ -1,4 +1,5 @@
-import { $, $$, el, money, post, reduced, sizesOf, store } from './util.js';
+import { $, $$, el, money, reduced, sizesOf, store } from './util.js';
+import { match } from './api.js';
 
 /** Вход: Макс спрашивает, что нужно, а неподходящие пары выбывают из ряда. */
 export function createGate({ products, categories, stage, onEnter, chat }) {
@@ -46,7 +47,7 @@ export function createGate({ products, categories, stage, onEnter, chat }) {
   }
   async function result() {
     let best;
-    try { best = (await post('/api/match', answers)).matches[0]; } catch { best = null; }
+    try { best = (await match(answers)).matches[0]; } catch { best = null; }
     const p = products.find((x) => x.slug === best?.slug) ?? left[0] ?? pool[0];
     const miss = best && [!best.purposeMatch && 'назначение другое', !best.hasSize && `есть ${sizesOf(p).join(', ')}`, !best.fits && 'цена выше бюджета'].filter(Boolean);
     if (!$$('img', line).some((i) => i.dataset.slug === p.slug) && p.cutout) line.append(el('img', { src: p.image, alt: '', 'data-slug': p.slug }));
